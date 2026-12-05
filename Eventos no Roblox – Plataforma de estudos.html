@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eventos no Roblox – Plataforma de estudos</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b12;--pn:#13131f;--pn2:#1b1b2c;--bd:#2a2a40;--tx:#e6e6f2;--mu:#9a9ab8;--bl:#4f8cff;--pu:#9d6bff;--ok:#3ddc97;--er:#ff6b7a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 Figtree,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside{background:var(--pn);border-right:1px solid var(--bd);padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+h1{font-size:18px;margin:0 0 4px;line-height:1.3}
+.sub{color:var(--mu);font-size:13px;margin:0 0 14px}
+.bar{height:8px;background:var(--pn2);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--pu));transition:width .4s}
+.pct{font-size:13px;color:var(--mu);margin:6px 0 14px}
+input[type=search]{width:100%;background:var(--pn2);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;color:var(--tx);margin-bottom:14px}
+.mod{margin:14px 0 4px;font-weight:700;font-size:14px;color:var(--mu)}
+.lk{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;color:var(--tx);font-size:15px}
+.lk:hover{background:var(--pn2)}.lk.on{background:linear-gradient(90deg,#4f8cff30,#9d6bff30);box-shadow:inset 3px 0 var(--pu)}
+.lk.soon{color:#6a6a86;cursor:default}.lk.soon:hover{background:none}
+.lk .d{margin-left:auto;color:var(--ok)}
+main{padding:32px clamp(16px,5vw,64px);max-width:860px;width:100%}
+main h2{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 6px}
+.tag{color:var(--mu);font-size:14px;margin:0 0 20px}
+h3{font-size:19px;margin:30px 0 8px;color:#c9b8ff}
+.note{background:var(--pn);border-left:3px solid var(--bl);padding:12px 16px;border-radius:0 8px 8px 0}
+.note.er{border-color:var(--er)}
+.code{background:#0e0e18;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin:12px 0}
+.code .hd{display:flex;gap:8px;justify-content:flex-end;padding:6px 8px;background:var(--pn);border-bottom:1px solid var(--bd)}
+.code .hd button,.btn{background:var(--pn2);border:1px solid var(--bd);border-radius:7px;padding:5px 12px;font-size:14px;transition:border-color .2s}
+.code .hd button:hover,.btn:hover{border-color:var(--pu)}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace}
+.k{color:#c792ff}.s{color:#7ee0a6}.c{color:#6b6b8c;font-style:italic}.n{color:#ffb86b}
+.ex{display:none;padding:4px 16px 14px 36px;border-top:1px solid var(--bd);font-size:15px}.ex.show{display:block}
+.q{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.op{display:block;width:100%;text-align:left;background:var(--pn2);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;margin:6px 0}
+.op:hover:not(:disabled){border-color:var(--bl)}.op.ok{border-color:var(--ok);background:#3ddc9718}.op.no{border-color:var(--er);background:#ff6b7a18}
+.fb{font-size:15px;margin-top:8px;color:var(--mu)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:36px 0 20px;flex-wrap:wrap}
+.btn.pri{background:linear-gradient(90deg,var(--bl),var(--pu));border:0;font-weight:700}
+.menu{display:none}
+@media(max-width:820px){.app{grid-template-columns:1fr}
+aside{position:fixed;inset:0 auto 0 0;width:84%;max-width:320px;z-index:5;transform:translateX(-100%);transition:transform .25s}
+aside.open{transform:none}.menu{display:inline-block;margin:12px 16px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<button class="btn menu" id="mb" aria-label="Abrir menu">☰ Módulos</button>
+<div class="app">
+<aside id="sb">
+<h1>Eventos no Roblox</h1><p class="sub">Programação orientada a eventos com Luau</p>
+<div class="bar"><i id="pb"></i></div><div class="pct" id="pt"></div>
+<input type="search" id="q" placeholder="Pesquisar aulas…" aria-label="Pesquisar aulas">
+<nav id="nv"></nav>
+</aside>
+<main id="mn"></main>
+</div>
+<script>
+const MODS=[
+["Módulo 1 – Introdução",["intro"]],
+["Módulo 2 – Fundamentos de Luau",["vars"]],
+["Módulo 3 – Entendendo eventos",["connect"]],
+["Módulo 4 – Principais eventos",["players"]],
+["Módulo 5 – Funções e eventos na prática",[]],
+["Módulo 6 – Cliente e servidor",["remote"]],
+["Módulo 7 – RemoteFunctions",[]],
+["Módulo 8 – Criando sistemas completos",[]],
+["Módulo 9 – Projeto: Sobrevivência espacial",[]],
+["Módulo 10 – Boas práticas",[]],
+["Módulo 11 – Exercícios e avaliação",[]]];
+const L={
+intro:{t:"O que é programação orientada a eventos",kw:"roblox studio luau script localscript modulescript touched",
+intro:`<b>Roblox Studio</b> é o programa onde você cria jogos Roblox. A linguagem de programação usada nele é <b>Luau</b>. Em vez de executar tudo de cima a baixo e terminar, um jogo fica <i>esperando coisas acontecerem</i>: um jogador toca numa peça, clica num botão, entra no servidor. Cada uma dessas ocorrências é um <b>evento</b>. Programar “orientado a eventos” é dizer: <i>quando isso acontecer, faça aquilo</i>.`,
+an:`Pense numa campainha. Você não fica o dia todo olhando a porta: você faz outras coisas e, quando alguém aperta o botão (evento), você vai atender (ação).`,
+tipos:`<b>Script</b> roda no servidor (vale para todos os jogadores). <b>LocalScript</b> roda no dispositivo de um jogador (interface, teclado, câmera). <b>ModuleScript</b> guarda código reutilizável que outros scripts carregam com <code>require</code>.`,
+code:`local part = script.Parent -- a peça onde o Script está
+
+part.Touched:Connect(function(hit)
+	print("Algo tocou em mim: " .. hit.Name)
+end)`,
+ln:["<code>script.Parent</code> é o objeto que contém este Script. Guardamos em <code>part</code> numa variável local.","<code>part.Touched</code> é o evento: dispara quando outra peça encosta nesta.","<code>:Connect(...)</code> registra a função que deve rodar a cada disparo.","<code>hit</code> é a peça que encostou; <code>hit.Name</code> é o nome dela. <code>..</code> junta textos.","<code>end)</code> fecha a função e a chamada do Connect."],
+er:["Escrever <code>part.Touched(function...)</code> sem <code>:Connect</code>.","Touched é um evento, não uma função. Use sempre <code>part.Touched:Connect(função)</code>."],
+quiz:[{q:"Qual script roda no servidor?",o:["LocalScript","Script","ModuleScript só no cliente"],a:1,e:"Script (com RunContext padrão) roda no servidor. LocalScript roda no cliente."},{q:"Em “quando o jogador tocar na peça, dê uma moeda”, o evento é…",o:["dar a moeda","o jogador tocar na peça","a peça"],a:1,e:"O evento é a ocorrência (o toque). Dar a moeda é a reação."}]},
+vars:{t:"Variáveis, tipos e funções",kw:"variavel string number boolean funcao parametro retorno",
+intro:`Uma <b>variável</b> é uma caixa com nome que guarda um valor. Os tipos básicos: <b>string</b> (texto, entre aspas), <b>number</b> (números) e <b>boolean</b> (<code>true</code> ou <code>false</code>). Uma <b>função</b> é um bloco de código com nome que você pode chamar várias vezes; <b>parâmetros</b> são os valores que ela recebe e <b>return</b> o valor que devolve.`,
+an:`A função é uma receita: os parâmetros são os ingredientes e o return é o prato pronto.`,
+tipos:`Use <code>local</code> para criar variáveis: limita o alcance e evita conflitos.`,
+code:`local nome = "Luna"
+local moedas = 10
+local temChave = false
+
+local function somar(a, b)
+	return a + b
+end
+
+moedas = somar(moedas, 5)
+print(nome, moedas, temChave)`,
+ln:["Cria uma string.","Cria um number.","Cria um boolean.","Declara a função <code>somar</code> com dois parâmetros.","<code>return</code> devolve a soma.","Fim da função.","Chama <code>somar(10, 5)</code> e guarda 15 em <code>moedas</code> (sem <code>local</code>, pois já existe).","<code>print</code> mostra os valores no Output."],
+er:["Usar <code>=</code> para comparar: <code>if moedas = 10 then</code>.","<code>=</code> atribui; para comparar use <code>==</code>."],
+quiz:[{q:"Qual é o tipo de <code>true</code>?",o:["string","number","boolean"],a:2,e:"true e false são booleans."},{q:"O que <code>somar(2, 3)</code> devolve?",o:["23","5","nil"],a:1,e:"Soma numérica: 2 + 3 = 5."}]},
+connect:{t:"Connect, callbacks e Disconnect",kw:"connect disconnect callback evento funcao conexao",
+intro:`<code>Connect</code> liga um evento a uma função. Essa função é um <b>callback</b>: você a entrega ao Roblox e ele a chama quando o evento ocorre. Diferente de uma função comum, você não a chama; o evento chama por você. <code>Connect</code> devolve uma <b>conexão</b>, e <code>Disconnect()</code> encerra essa ligação.`,
+an:`É como deixar seu número de telefone numa loja: eles ligam (callback) quando o pedido chega. Disconnect é pedir para apagarem seu número.`,
+tipos:`<code>conexao = evento:Connect(função)</code> e depois <code>conexao:Disconnect()</code>. Há também <code>evento:Once(função)</code>, que desconecta sozinho após o primeiro disparo.`,
+code:`local part = script.Parent
+local conexao
+
+conexao = part.Touched:Connect(function(hit)
+	print("Primeiro toque!")
+	conexao:Disconnect()
+end)`,
+ln:["Referência à peça.","Declaramos <code>conexao</code> antes, para poder usá-la dentro da função.","Guardamos o retorno do Connect.","Imprime uma vez.","Desconecta: os toques seguintes não executam mais nada."],
+er:["Esquecer de guardar o retorno do Connect e depois não conseguir desconectar.","Salve em uma variável, como acima, ou use <code>Once</code>."],
+quiz:[{q:"O que Connect retorna?",o:["Uma conexão que pode ser desconectada","O nome do evento","Sempre nil"],a:0,e:"Retorna um RBXScriptConnection com o método Disconnect."},{q:"Quem chama o callback?",o:["Você, manualmente","O evento, quando dispara","O Output"],a:1,e:"O evento chama o callback a cada disparo."}]},
+players:{t:"PlayerAdded e CharacterAdded",kw:"players playeradded playerremoving characteradded jogador entrar",
+intro:`<code>Players.PlayerAdded</code> dispara quando um jogador entra no servidor e entrega o objeto <code>Player</code>. Já <code>Player.CharacterAdded</code> dispara cada vez que o personagem aparece no mundo (na entrada e a cada respawn).`,
+an:`PlayerAdded é a pessoa entrando na festa. CharacterAdded é ela voltando fantasiada toda vez que renasce.`,
+tipos:`Obtenha serviços com <code>game:GetService("Players")</code>. Use Script no ServerScriptService.`,
+code:`local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+	print(player.Name .. " entrou no jogo")
+
+	player.CharacterAdded:Connect(function(character)
+		print(player.Name .. " apareceu no mundo")
+	end)
+end)`,
+ln:["Pega o serviço Players.","Linha em branco.","Conecta ao evento de entrada; <code>player</code> é quem entrou.","Mostra o nome.","—","Conecta o respawn desse jogador específico.","Roda a cada nascimento do personagem.","Fecha o evento interno.","Fecha o evento externo."],
+er:["Conectar CharacterAdded fora do PlayerAdded sem ter o <code>player</code>.","Conecte dentro do PlayerAdded. Jogadores que já estão no jogo antes do script rodar podem ser tratados com <code>for _, p in Players:GetPlayers()</code>."],
+quiz:[{q:"CharacterAdded dispara…",o:["Só na primeira entrada","A cada vez que o personagem aparece","Quando o jogador sai"],a:1,e:"Dispara na entrada e em cada respawn."},{q:"Qual evento indica que o jogador saiu?",o:["PlayerRemoving","PlayerLeft","PlayerExit"],a:0,e:"O evento real é Players.PlayerRemoving."}]},
+remote:{t:"RemoteEvent e validação no servidor",kw:"remoteevent fireserver onserverevent exploit cliente servidor validar",
+intro:`Cliente e servidor são computadores diferentes. Um <b>RemoteEvent</b> é a ponte entre eles. O cliente chama <code>FireServer()</code> e o servidor recebe em <code>OnServerEvent</code>. <b>Nunca confie no cliente</b>: um exploiter pode enviar qualquer valor. O servidor deve validar tipo, existência e regras antes de agir.`,
+an:`O cliente é o cliente do restaurante; o servidor é a cozinha. Quem pede não decide o preço: a cozinha confere.`,
+tipos:`Coloque o RemoteEvent em ReplicatedStorage. Servidor: <code>remote.OnServerEvent:Connect(function(player, ...)</code> (o primeiro argumento é sempre o jogador, adicionado pelo Roblox). Cliente: <code>remote:FireServer(...)</code>.`,
+code:`-- Script (ServerScriptService)
+local RS = game:GetService("ReplicatedStorage")
+local remote = RS:WaitForChild("ComprarItem")
+local PRECOS = { Picareta = 50 }
+
+remote.OnServerEvent:Connect(function(player, item)
+	if typeof(item) ~= "string" or not PRECOS[item] then return end
+	local moedas = player:GetAttribute("Moedas") or 0
+	if moedas < PRECOS[item] then return end
+	player:SetAttribute("Moedas", moedas - PRECOS[item])
+end)
+
+-- LocalScript (no botão da loja)
+-- remote:FireServer("Picareta")`,
+ln:["Comentário: onde o script fica.","Serviço de armazenamento replicado.","Espera o RemoteEvent existir.","O servidor define os preços, não o cliente.","—","Recebe o pedido; <code>player</code> vem do Roblox.","Rejeita item que não seja texto ou não exista.","Lê as moedas do jogador no servidor.","Rejeita se não houver moedas suficientes.","Só então desconta o valor.","Fim.","—","Comentário do LocalScript.","Exemplo da chamada do cliente."],
+er:["Enviar o preço pelo cliente: <code>FireServer(item, preco)</code>.","Nunca. O servidor consulta a própria tabela de preços."],
+quiz:[{q:"Qual é o primeiro parâmetro de OnServerEvent?",o:["O valor enviado","O Player que disparou","O RemoteEvent"],a:1,e:"O Roblox sempre passa o Player primeiro."},{q:"Por que validar no servidor?",o:["Cliente pode ser manipulado","Servidor é mais bonito","Cliente não tem internet"],a:0,e:"Exploiters podem disparar remotes com valores falsos."}]}
+};
+const IDS=MODS.flatMap(m=>m[1]);
+let cur=IDS[0],done={},score={};
+try{done=JSON.parse(localStorage.getItem("poe-done")||"{}");score=JSON.parse(localStorage.getItem("poe-score")||"{}")}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("poe-done",JSON.stringify(done));localStorage.setItem("poe-score",JSON.stringify(score))}catch(e){}};
+function hl(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/(--.*$)|("(?:[^"\\]|\\.)*")|\b(local|function|end|if|then|else|elseif|for|in|do|while|repeat|until|return|not|and|or|nil|true|false)\b|\b(\d+)\b/gm,(m,c,s2,k,n)=>c?`<span class=c>${m}</span>`:s2?`<span class=s>${m}</span>`:k?`<span class=k>${m}</span>`:`<span class=n>${m}</span>`)}
+function nav(filter=""){
+ const f=filter.toLowerCase().trim();let h="";
+ MODS.forEach(([n,ls])=>{
+  const vis=ls.filter(id=>!f||(L[id].t+" "+L[id].kw).toLowerCase().includes(f));
+  if(f&&!vis.length)return;
+  h+=`<div class=mod>${n}</div>`;
+  if(!ls.length)h+=`<div class="lk soon">Em breve</div>`;
+  vis.forEach(id=>h+=`<button class="lk ${id===cur?"on":""}" data-id="${id}">${L[id].t}<span class=d>${done[id]?"✓":""}</span></button>`);
+ });
+ $("nv").innerHTML=h||"<p class=sub>Nenhuma aula encontrada. Tente outra palavra.</p>";
+ const p=Math.round(IDS.filter(i=>done[i]).length/IDS.length*100);
+ $("pb").style.width=p+"%";$("pt").textContent=p+"% concluído ("+IDS.filter(i=>done[i]).length+" de "+IDS.length+" aulas)";
+}
+function show(id){
+ cur=id;const l=L[id],i=IDS.indexOf(id);
+ const q=l.quiz.map((x,qi)=>`<div class=q data-q="${qi}"><p>${x.q}</p>${x.o.map((o,oi)=>`<button class=op data-o="${oi}">${o}</button>`).join("")}<div class=fb></div></div>`).join("");
+ $("mn").innerHTML=`<h2>${l.t}</h2><p class=tag>Aula ${i+1} de ${IDS.length}</p>
+ <p>${l.intro}</p><h3>Analogia</h3><div class=note>${l.an}</div>
+ <h3>Sintaxe</h3><p>${l.tipos}</p>
+ <h3>Exemplo real</h3><div class=code><div class=hd><button data-act=ex>Ver explicações</button><button data-act=cp>Copiar</button></div><pre>${hl(l.code)}</pre><ol class=ex>${l.ln.filter(x=>x!="—").map(x=>`<li>${x}</li>`).join("")}</ol></div>
+ <p class=sub>Os exemplos são para colar no Roblox Studio. Este site não executa Luau.</p>
+ <h3>Erro comum</h3><div class="note er"><p style="margin:0 0 6px">${l.er[0]}</p><p style="margin:0"><b>Correção:</b> ${l.er[1]}</p></div>
+ <h3>Exercício</h3>${q}<p class=fb id=sc></p>
+ <div class=nav><button class=btn data-act=prev ${i?"":"disabled"}>Voltar</button><button class=btn data-act=done>${done[id]?"Desmarcar conclusão":"Marcar como concluída"}</button><button class="btn pri" data-act=next ${i<IDS.length-1?"":"disabled"}>Avançar</button></div>`;
+ sc();nav($("q").value);$("sb").classList.remove("open");scrollTo(0,0);
+}
+function sc(){const s=score[cur]||{};const n=Object.keys(s).length,ok=Object.values(s).filter(Boolean).length;$("sc").textContent=n?`Pontuação desta aula: ${ok} de ${L[cur].quiz.length}`:""}
+document.addEventListener("click",e=>{
+ const lk=e.target.closest(".lk[data-id]");if(lk)return show(lk.dataset.id);
+ if(e.target.closest("#mb"))return $("sb").classList.toggle("open");
+ const op=e.target.closest(".op");
+ if(op){const box=op.closest(".q"),qi=+box.dataset.q,x=L[cur].quiz[qi],o=+op.dataset.o,right=o===x.a;
+  box.querySelectorAll(".op").forEach((b,bi)=>{b.disabled=true;if(bi===x.a)b.classList.add("ok")});
+  if(!right)op.classList.add("no");
+  box.querySelector(".fb").innerHTML=(right?"Correto. ":"Incorreto. ")+x.e;
+  (score[cur]=score[cur]||{})[qi]=right;save();return sc()}
+ const a=e.target.dataset.act,i=IDS.indexOf(cur);
+ if(a==="next")show(IDS[i+1]);
+ if(a==="prev")show(IDS[i-1]);
+ if(a==="done"){done[cur]=!done[cur];save();show(cur)}
+ if(a==="ex"){const x=e.target.closest(".code").querySelector(".ex");x.classList.toggle("show");e.target.textContent=x.classList.contains("show")?"Ocultar explicações":"Ver explicações"}
+ if(a==="cp"){const t=L[cur].code;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>e.target.textContent="Copiado").catch(()=>{const r=document.createRange();r.selectNodeContents(e.target.closest(".code").querySelector("pre"));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent="Selecionado: use Ctrl+C"});setTimeout(()=>e.target.textContent="Copiar",2000)}
+});
+$("q").addEventListener("input",e=>nav(e.target.value));
+show(cur);
+</script>
+</body>
+</html>
